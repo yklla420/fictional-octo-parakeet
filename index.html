@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-accent="plum">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumière — Your Daily Ritual Companion</title>
+    <meta name="description" content="A beautiful daily companion for self-care, mood tracking, affirmations, journaling, breathing, gratitude and intentions." />
+    <meta name="theme-color" content="#fbf5ee" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ctext y='26' font-size='26'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="aurora" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <a href="#" class="brand">
+        <span class="brand-mark">✦</span>
+        <span class="brand-name">Lumière</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#mood">Mood</a>
+        <a href="#breathe">Breathe</a>
+        <a href="#affirmation">Affirm</a>
+        <a href="#journal">Journal</a>
+        <a href="#gratitude">Gratitude</a>
+        <a href="#ritual">Ritual</a>
+        <a href="#focus">Focus</a>
+        <a href="#intentions">Intentions</a>
+      </nav>
+
+      <div class="top-actions">
+        <button class="icon-btn" id="accentBtn" type="button" aria-label="Change accent color" title="Accent">✿</button>
+        <button class="icon-btn" id="soundBtn" type="button" aria-label="Toggle ambient sound" title="Ambient sound">♪</button>
+        <button class="icon-btn" id="settingsBtn" type="button" aria-label="Settings" title="Settings">⚙</button>
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">
+          <span class="t-icon t-sun">☀</span>
+          <span class="t-icon t-moon">☾</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile nav -->
+    <nav class="nav-mobile" aria-label="Mobile sections">
+      <a href="#mood">Mood</a>
+      <a href="#breathe">Breathe</a>
+      <a href="#affirmation">Affirm</a>
+      <a href="#journal">Journal</a>
+      <a href="#gratitude">Gratitude</a>
+      <a href="#ritual">Ritual</a>
+      <a href="#focus">Focus</a>
+      <a href="#intentions">Intentions</a>
+    </nav>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <p class="eyebrow">— a daily ritual, just for you</p>
+        <h1>Soft mornings,<br /><em>radiant</em> days.</h1>
+        <p class="lede">
+          Lumière is your private little corner of the internet — a place to feel your feelings,
+          set gentle intentions, and remember how lovely you are. Everything stays on your device.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#mood">Begin today’s ritual</a>
+          <a class="btn btn-ghost" href="#journal">Open my journal</a>
+        </div>
+        <p class="date" id="todayDate"></p>
+
+        <!-- Quick stats strip -->
+        <div class="stats" id="statsStrip">
+          <div class="stat"><span class="stat-num" id="statStreak">0</span><span class="stat-label">Day streak</span></div>
+          <div class="stat"><span class="stat-num" id="statEntries">0</span><span class="stat-label">Journal entries</span></div>
+          <div class="stat"><span class="stat-num" id="statGratitude">0</span><span class="stat-label">Grateful for</span></div>
+          <div class="stat"><span class="stat-num" id="statRituals">0</span><span class="stat-label">Rituals done</span></div>
+        </div>
+      </section>
+
+      <!-- MOOD -->
+      <section id="mood" class="card mood-card">
+        <header class="card-head">
+          <h2>How are you feeling, love?</h2>
+          <p>Tap the mood that fits best. We’ll remember it for your month.</p>
+        </header>
+        <div class="mood-grid" role="radiogroup" aria-label="Mood selection">
+          <button class="mood" data-mood="radiant" role="radio" aria-checked="false"><span>✿</span>Radiant</button>
+          <button class="mood" data-mood="calm" role="radio" aria-checked="false"><span>☁</span>Calm</button>
+          <button class="mood" data-mood="meh" role="radio" aria-checked="false"><span>◐</span>Meh</button>
+          <button class="mood" data-mood="tender" role="radio" aria-checked="false"><span>❤</span>Tender</button>
+          <button class="mood" data-mood="stormy" role="radio" aria-checked="false"><span>⚡</span>Stormy</button>
+        </div>
+
+        <textarea id="moodNote" class="mood-note" placeholder="A little note about how you feel today (optional)…" maxlength="240"></textarea>
+
+        <div class="week" aria-label="Past 7 days">
+          <div class="week-label">This week</div>
+          <div class="week-row" id="weekRow"></div>
+        </div>
+
+        <details class="month-toggle">
+          <summary>Show 30-day mood map</summary>
+          <div class="month-grid" id="monthGrid" aria-label="Past 30 days"></div>
+          <div class="mood-legend">
+            <span><i class="dot radiant"></i>Radiant</span>
+            <span><i class="dot calm"></i>Calm</span>
+            <span><i class="dot meh"></i>Meh</span>
+            <span><i class="dot tender"></i>Tender</span>
+            <span><i class="dot stormy"></i>Stormy</span>
+          </div>
+        </details>
+      </section>
+
+      <!-- BREATHING -->
+      <section id="breathe" class="card breathe-card">
+        <header class="card-head">
+          <h2>A breath, just for you</h2>
+          <p>Box breathing — in 4, hold 4, out 4, hold 4. Three rounds is plenty.</p>
+        </header>
+        <div class="breathe-stage">
+          <div class="breathe-orb" id="breatheOrb"><span id="breatheLabel">Ready</span></div>
+        </div>
+        <div class="breathe-controls">
+          <label class="select-pill">
+            Pattern
+            <select id="breathePattern">
+              <option value="4-4-4-4">Box · 4·4·4·4</option>
+              <option value="4-7-8-0">Calm · 4·7·8</option>
+              <option value="5-0-5-0">Coherent · 5·5</option>
+              <option value="6-2-7-0">Sleepy · 6·2·7</option>
+            </select>
+          </label>
+          <label class="select-pill">
+            Rounds
+            <select id="breatheRounds">
+              <option>3</option><option>5</option><option>8</option><option>12</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" id="breatheStart" type="button">Begin</button>
+          <button class="btn btn-ghost" id="breatheStop" type="button" hidden>Stop</button>
+        </div>
+      </section>
+
+      <!-- AFFIRMATION -->
+      <section id="affirmation" class="card affirm-card">
+        <header class="card-head">
+          <h2>Today’s affirmation</h2>
+          <p>A small reminder, delivered fresh.</p>
+        </header>
+        <blockquote id="affirmText" class="affirm">“You are allowed to take up space.”</blockquote>
+        <div class="affirm-actions">
+          <button class="btn btn-primary" id="newAffirm" type="button">New affirmation</button>
+          <button class="btn btn-ghost" id="saveAffirm" type="button">♡ Save</button>
+          <button class="btn btn-ghost" id="copyAffirm" type="button">⧉ Copy</button>
+          <button class="btn btn-ghost" id="shareAffirm" type="button">↗ Share</button>
+        </div>
+
+        <form id="customAffirmForm" class="custom-affirm">
+          <input type="text" id="customAffirmInput" placeholder="Write your own affirmation…" maxlength="160" />
+          <button type="submit" class="btn btn-ghost">+ Add mine</button>
+        </form>
+
+        <details class="favorites">
+          <summary>My saved affirmations <span class="pill" id="favCount">0</span></summary>
+          <ul id="favList"></ul>
+        </details>
+      </section>
+
+      <!-- JOURNAL -->
+      <section id="journal" class="card journal-card">
+        <header class="card-head">
+          <h2>Tonight’s pages</h2>
+          <p>Write freely. Nothing leaves this device.</p>
+        </header>
+
+        <details class="prompts">
+          <summary>Need a prompt? <span class="pill">✎</span></summary>
+          <ul id="promptList"></ul>
+        </details>
+
+        <form id="journalForm" class="journal-form">
+          <input type="text" id="journalTitle" placeholder="A title for today…" maxlength="80" required />
+          <textarea id="journalBody" rows="6" placeholder="Dear me," maxlength="4000" required></textarea>
+          <div class="tag-row">
+            <span class="chip-label">Tag:</span>
+            <label class="chip"><input type="radio" name="tag" value="joy" /><span>joy</span></label>
+            <label class="chip"><input type="radio" name="tag" value="growth" /><span>growth</span></label>
+            <label class="chip"><input type="radio" name="tag" value="love" /><span>love</span></label>
+            <label class="chip"><input type="radio" name="tag" value="release" /><span>release</span></label>
+            <label class="chip"><input type="radio" name="tag" value="dream" /><span>dream</span></label>
+          </div>
+          <div class="row">
+            <span class="hint" id="charCount">0 / 4000</span>
+            <button type="submit" class="btn btn-primary">Save entry</button>
+          </div>
+        </form>
+
+        <div class="entries-head">
+          <input type="search" id="entrySearch" placeholder="Search your entries…" />
+          <select id="entryFilter">
+            <option value="">All tags</option>
+            <option value="joy">joy</option>
+            <option value="growth">growth</option>
+            <option value="love">love</option>
+            <option value="release">release</option>
+            <option value="dream">dream</option>
+          </select>
+        </div>
+        <div class="entries" id="entries"></div>
+      </section>
+
+      <!-- GRATITUDE -->
+      <section id="gratitude" class="card gratitude-card">
+        <header class="card-head">
+          <h2>Three good things</h2>
+          <p>Three small graces from today — write them, watch your jar fill.</p>
+        </header>
+        <form id="gratitudeForm" class="gratitude-form">
+          <input type="text" data-i="0" placeholder="1. Something that made you smile…" maxlength="120" />
+          <input type="text" data-i="1" placeholder="2. Someone you appreciate…" maxlength="120" />
+          <input type="text" data-i="2" placeholder="3. Something tiny and beautiful…" maxlength="120" />
+          <button type="submit" class="btn btn-primary">Add to my jar</button>
+        </form>
+
+        <div class="jar-wrap">
+          <div class="jar" aria-label="Gratitude jar">
+            <div class="jar-fill" id="jarFill"></div>
+            <span class="jar-count" id="jarCount">0</span>
+          </div>
+          <div class="streak-card">
+            <div class="streak-num" id="gratStreak">0</div>
+            <div class="streak-label">day gratitude streak ✿</div>
+          </div>
+        </div>
+
+        <details class="jar-list-wrap">
+          <summary>Read from the jar</summary>
+          <ul id="jarList" class="jar-list"></ul>
+        </details>
+      </section>
+
+      <!-- RITUAL -->
+      <section id="ritual" class="card ritual-card">
+        <header class="card-head">
+          <h2>Today’s self-care ritual</h2>
+          <p>Small acts of kindness — for you, from you.</p>
+        </header>
+
+        <div class="water-tracker">
+          <div class="water-head">
+            <span>💧 Water — <strong><span id="waterCount">0</span> / 8 glasses</strong></span>
+            <div>
+              <button class="icon-btn" id="waterMinus" type="button" aria-label="Remove glass">–</button>
+              <button class="icon-btn" id="waterPlus" type="button" aria-label="Add glass">+</button>
+            </div>
+          </div>
+          <div class="water-row" id="waterRow"></div>
+        </div>
+
+        <ul class="ritual-list" id="ritualList">
+          <li><label><input type="checkbox" data-key="stretch" /><span>Stretch for two minutes</span></label></li>
+          <li><label><input type="checkbox" data-key="sun" /><span>Step outside, feel the sun</span></label></li>
+          <li><label><input type="checkbox" data-key="reach" /><span>Message someone you love</span></label></li>
+          <li><label><input type="checkbox" data-key="rest" /><span>Rest without guilt for 5 minutes</span></label></li>
+          <li><label><input type="checkbox" data-key="skin" /><span>A small skincare ritual</span></label></li>
+          <li><label><input type="checkbox" data-key="move" /><span>Move your body in a way that feels good</span></label></li>
+        </ul>
+        <div class="progress">
+          <div class="progress-bar"><span id="progressFill"></span></div>
+          <span id="progressLabel">0 of 6 complete</span>
+        </div>
+
+        <div class="streak-row">
+          <div class="mini-stat"><strong id="ritualStreak">0</strong><span>current streak</span></div>
+          <div class="mini-stat"><strong id="ritualBest">0</strong><span>best streak</span></div>
+          <div class="mini-stat"><strong id="ritualTotal">0</strong><span>days completed</span></div>
+        </div>
+      </section>
+
+      <!-- FOCUS / POMODORO -->
+      <section id="focus" class="card focus-card">
+        <header class="card-head">
+          <h2>Soft focus</h2>
+          <p>A pomodoro timer with kind breaks. 25 minutes on, 5 minutes off.</p>
+        </header>
+        <div class="timer-wrap">
+          <div class="timer-ring" id="timerRing">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="54" class="ring-bg" />
+              <circle cx="60" cy="60" r="54" class="ring-fg" id="ringFg" />
+            </svg>
+            <div class="timer-text">
+              <span id="timerDisplay">25:00</span>
+              <small id="timerPhase">focus</small>
+            </div>
+          </div>
+          <div class="timer-controls">
+            <label class="select-pill">Focus
+              <select id="focusLen"><option>15</option><option selected>25</option><option>45</option><option>50</option></select> min
+            </label>
+            <label class="select-pill">Break
+              <select id="breakLen"><option>3</option><option selected>5</option><option>10</option><option>15</option></select> min
+            </label>
+            <button class="btn btn-primary" id="timerStart" type="button">Start</button>
+            <button class="btn btn-ghost" id="timerReset" type="button">Reset</button>
+          </div>
+          <p class="focus-count">Completed today: <strong id="pomoCount">0</strong> 🍅</p>
+        </div>
+      </section>
+
+      <!-- INTENTIONS -->
+      <section id="intentions" class="card intent-card">
+        <header class="card-head">
+          <h2>Gentle intentions</h2>
+          <p>Not goals to chase — seeds to plant.</p>
+        </header>
+        <form id="intentForm" class="intent-form">
+          <input type="text" id="intentInput" placeholder="e.g. read 10 pages each evening" maxlength="120" required />
+          <button type="submit" class="btn btn-primary">Plant it</button>
+        </form>
+        <ul class="intent-list" id="intentList"></ul>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <p>Made with care · Lumière © <span id="year"></span></p>
+      <p class="foot-sub">Your data lives on your device only — no accounts, no tracking.</p>
+    </footer>
+
+    <!-- Settings dialog -->
+    <dialog id="settingsDialog" class="dialog">
+      <form method="dialog" class="dialog-inner">
+        <h3>Settings & data</h3>
+        <p class="hint">Everything is saved in this browser only. Export to keep a backup.</p>
+        <div class="dialog-actions">
+          <button type="button" class="btn btn-primary" id="exportBtn">⬇ Export my data</button>
+          <label class="btn btn-ghost">
+            ⬆ Import data
+            <input type="file" id="importInput" accept="application/json" hidden />
+          </label>
+          <button type="button" class="btn btn-ghost danger" id="clearBtn">Clear all data</button>
+        </div>
+        <div class="dialog-actions">
+          <button class="btn btn-ghost" value="close">Close</button>
+        </div>
+      </form>
+    </dialog>
+
+    <!-- Accent picker -->
+    <div class="accent-popover" id="accentPop" hidden>
+      <button data-accent="plum" class="swatch swatch-plum" aria-label="Plum & Rose"></button>
+      <button data-accent="ocean" class="swatch swatch-ocean" aria-label="Ocean & Sky"></button>
+      <button data-accent="forest" class="swatch swatch-forest" aria-label="Forest & Sage"></button>
+      <button data-accent="sunset" class="swatch swatch-sunset" aria-label="Sunset & Amber"></button>
+      <button data-accent="midnight" class="swatch swatch-midnight" aria-label="Midnight & Lilac"></button>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="script.js" defer></script>
+  </body>
+</html>
